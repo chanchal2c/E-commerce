@@ -1,0 +1,38 @@
+{% extends "master/base.html" %}
+
+{% block body %}
+<div class="row w-75 mx-auto my-4">
+    <div class="col-md-5">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+        {% endif %}
+    </div>
+    <div class="col-md-7">
+        <h2>{{ product.name }}</h2>
+        <p class="text-muted">{{ product.category.name }}</p>
+        <h4>${{ product.price }}</h4>
+        <p>{{ product.stock }} in stock</p>
+        <p>{{ product.description }}</p>
+        <p class="star-rating">★ {{ product.average_rating|default:"0.0" }} / 5 ({{ reviews.count }} review{{ reviews.count|pluralize }})</p>
+        <a href="{% url "order_create_view" product.id %}" class="btn btn-primary">Order Now</a>
+        <a href="{% url "review_create_view" product.id %}" class="btn btn-outline-secondary">Write a Review</a>
+    </div>
+</div>
+
+<hr class="my-4">
+
+<div class="w-75 mx-auto">
+    <h4>Reviews</h4>
+    {% for review in reviews %}
+        <div class="card">
+            <div class="card-body">
+                <h6 class="card-title mb-1">Rating: ({{ review.rating }}/5)</span></h6>
+                <p class="text-muted small mb-1">by {{ review.customer.username }} on {{ review.created_at|date:"M d, Y" }}</p>
+                {% if review.review %}<p class="mb-0">{{ review.review }}</p>{% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-muted">No reviews yet. Be the first!</p>
+    {% endfor %}
+</div>
+{% endblock %}

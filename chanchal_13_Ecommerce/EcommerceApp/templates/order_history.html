@@ -1,0 +1,27 @@
+{% extends "master/base.html" %}
+
+{% block body %}
+<h2 class="mb-4">Your Purchase History</h2>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Product</th><th>Qty</th><th>Total</th><th>Payment Method</th><th>Status</th><th>Action</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for order in orders %}
+        <tr>
+            <td>{{ order.product.name }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>${{ order.total_price }}</td>
+            <td>{{ order.get_payment_method_display }}</td>
+            <td>{{ order.get_payment_status_display }}</td>
+            <td>
+                <div class="d-flex gap-2">
+                    <a href="{% url "cancel_order_view" order.id %}" class="btn btn-sm btn-danger">Cancel</a>
+                </div>
+            </td>
+            <td>{{ order.order_date|date:"M d, Y" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="7" class="text-center text-muted">You haven't placed any orders yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

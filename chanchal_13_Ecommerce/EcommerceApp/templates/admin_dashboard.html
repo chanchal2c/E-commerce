@@ -1,0 +1,62 @@
+{% extends "master/base.html" %}
+
+{% block body %}
+<div class="w-75 mx-auto my-4">
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <div class="row mb-4">
+
+        <div class="col-md-6">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Your Products</h5>
+                    <p class="display-6">{{ product_count }}</p>
+                    <a href="{% url "product_list_view" %}" class="btn btn-sm btn-primary">Manage Products</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card text-center">
+                    <div class="card-body">
+                    <h5>Categories</h5>
+                    <p class="display-6">{{ category_count }}</p>
+                    <a href="{% url "category_list_view" %}" class="btn btn-sm btn-primary">Manage Categories</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h4>Recent Orders for Your Products</h4>
+    <table class="table table-bordered bg-white">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Customer</th>
+                <th>Qty</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for order in recent_orders %}
+            <tr>
+                <td>{{ order.product.name }}</td>
+                <td>{{ order.customer.username }}</td>
+                <td>{{ order.quantity }}</td>
+                <td>{{ order.get_payment_status_display }}</td>
+                <td>{{ order.order_date|date:"M d, Y" }}</td>
+                <td>
+                    <a href="{% url "change_order_status" order.id %}" class="btn btn-sm btn-warning">Change Status</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5" class="text-center text-muted">No orders yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

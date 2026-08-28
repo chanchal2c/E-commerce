@@ -1,0 +1,46 @@
+{% extends "master/base.html" %}
+
+{% block body %}
+
+
+<div class="container text-center py-5">
+    <h1>Discover Your Favorite Products</h1>
+    <p>Find quality products at affordable prices, all in one place.</p>
+
+    <form method="get">
+      <div class="mb-3 w-50 mx-auto">
+        <input type="text" class="form-control" name="search_item" placeholder="Search by product name or description">
+      </div>
+      <div class="mb-3 w-50 mx-auto">
+        <select class="form-select" name="filter_item" aria-label="Default select example">
+          <option value="">All Category</option>
+          {% for category in all_categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Search Products</button>
+      <a href="{% url "home_view" %}" class="btn btn-success">Clear</a>
+    </form>
+</div>
+ 
+
+<div class="row row-cols-1 row-cols-md-3 g-4 w-75 mx-auto">
+  {% for product in all_product %}
+  <div class="col">
+    <div class="card h-100">
+      <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ product.name }}</h5>
+        <p class="card-text">{{ product.price }} tk | {{ product.stock }} in stock</p>
+        <p class="card-text">Rating: {{ product.average_rating }} / 5</p>
+        <a href="{% url "product_detail_view" product.id %}" class="btn btn-sm btn-outline-primary">View</a>
+        <a href="{% url "order_create_view" product.id %}" class="btn btn-sm btn-primary">Order</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+
+{% endblock body %}

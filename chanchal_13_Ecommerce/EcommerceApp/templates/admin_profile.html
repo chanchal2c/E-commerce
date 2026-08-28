@@ -1,0 +1,24 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+    
+<div class="w-50 mx-auto">
+    <h1 class="py-3">Profile Information</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <h5 class="card-title py-2 fs-3"><strong>Username:</strong> {{user_data.user}}</h5>
+            <p class="card-text fs-5"><strong>Full Name:</strong> {{user_data.user.display_name}}</p>
+            <p class="card-text fs-5"><strong>Store Name:</strong> {{user_data.store_name}} years</p>
+            <p class="card-text fs-5"><strong>Store Address:</strong> {{user_data.store_address}}</p>
+            <p class="card-text fs-5"><strong>Store Phone:</strong> {{user_data.store_phone}} cm</p>
+            <div class="row g-3">
+                <div class="col-auto">
+                    <a href="{% url "admin_profile_update_view" %}" class="btn btn-primary">Update Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock body %}

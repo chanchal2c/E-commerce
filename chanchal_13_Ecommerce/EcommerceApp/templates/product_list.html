@@ -1,0 +1,49 @@
+{% extends "master/base.html" %}
+
+{% block body %}
+
+<div class="w-75 mx-auto my-3">
+    <h2>Manage Products</h2>
+    <a href="{% url 'product_add_view' %}" class="btn btn-success">+ Add Product</a>
+</div>
+
+<div class="w-75 mx-auto">
+    <table class="table table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+    
+        <tbody>
+        {% for product in products %}
+            <tr>
+                <td>
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width:60px;height:60px;object-fit:cover;">
+                    {% else %}
+                        <span class="text-muted">No image</span>
+                    {% endif %}
+                </td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category.name }}</td>
+                <td>{{ product.price }} tk</td>
+                <td>{{ product.stock }}</td>
+                <td>
+                    <a href="{% url 'product_edit_view' product.id %}" class="btn btn-primary">Edit</a>
+                    <a href="{% url 'product_delete_view' product.id %}" class="btn btn-danger">Delete</a>
+                    
+                </td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="6" class="text-center text-muted">No products yet. Add your first one!</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
